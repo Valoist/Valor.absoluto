@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- =====================================================================
+       PERSONALIZACIÓN DE METADATOS
+       Cambia el título de la pestaña y la descripción según tus necesidades
+       ===================================================================== -->
+  <title>| Valor Absoluto | — Contacto y Enlaces</title>
+  <meta name="description" content="Tarjeta de contacto profesional y enlaces directos de Valor Absoluto." />
+
+  <!-- Fuente moderna y limpia: Inter y JetBrains Mono para el símbolo matemático -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       VARIABLES CSS (PALETA DE COLORES Y TIPOGRAFÍA)
+       Personaliza aquí los tonos principales de la marca
+       ===================================================================== */
+    :root {
+      --bg-base: #0a0f1a;             /* Azul pizarra muy profundo */
+      --bg-card: rgba(17, 25, 40, 0.78);
+      --bg-button: rgba(30, 41, 59, 0.65);
+      --bg-button-hover: rgba(45, 62, 89, 0.85);
+      
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      
+      --text-primary: #f8fafc;        /* Blanco hueso / pizarra claro */
+      --text-secondary: #94a3b8;      /* Gris pizarra medio */
+      --text-muted: #64748b;
+      
+      --accent-cyan: #38bdf8;         /* Cian suave profesional */
+      --accent-silver: #cbd5e1;       /* Acento metálico plateado */
+      --accent-glow: rgba(56, 189, 248, 0.18);
+      
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --radius-card: 24px;
+      --radius-btn: 14px;
+      --transition-smooth: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Reset básico y configuración global */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Fondo atmosférico con degradados radiales sutiles */
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(148, 163, 184, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #080c14 0%, #0f172a 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor principal estilo tarjeta glassmorphism */
+    .card-container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 40px 28px 32px;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       ENCABEZADO E IDENTIDAD VISUAL '| Valor Absoluto |'
+       ===================================================================== */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    /* Emblema superior minimalista */
+    .monogram-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .monogram-badge span {
+      color: var(--accent-cyan);
+      font-weight: 400;
+      margin: 0 2px;
+    }
+
+    /* Título principal con barras verticales destacadas */
+    .brand-title {
+      font-size: clamp(1.5rem, 5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .math-bar {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 1.15em;
+      color: var(--accent-cyan);
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+      user-select: none;
+    }
+
+    .brand-subtitle {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* Separador sutil */
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+      margin: 24px 0;
+    }
+
+    /* =====================================================================
+       LISTA DE BOTONES DE CONTACTO
+       ===================================================================== */
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--bg-button);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-btn);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .contact-btn:hover,
+    .contact-btn:focus-visible {
+      background: var(--bg-button-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--accent-glow);
+      outline: none;
+    }
+
+    .contact-btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--accent-silver);
+      flex-shrink: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .contact-btn:hover .icon-wrapper {
+      color: var(--accent-cyan);
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .btn-text-group {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .btn-label {
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .btn-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .arrow-icon {
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+      flex-shrink: 0;
+    }
+
+    .contact-btn:hover .arrow-icon {
+      color: var(--accent-cyan);
+      transform: translateX(3px);
+    }
+
+    /* Botón destacado sutil para WhatsApp */
+    .contact-btn.primary-action {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(20, 35, 55, 0.9));
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    /* =====================================================================
+       SECCIÓN DE COPIADO RÁPIDO DE CORREO
+       ===================================================================== */
+    .copy-email-box {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(10, 15, 26, 0.65);
+      border: 1px dashed rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+    }
+
+    .email-display {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-silver);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: all;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px;
+      color: var(--accent-cyan);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-cyan);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =====================================================================
+       PIE DE PÁGINA
+       ===================================================================== */
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       NOTIFICACIÓN FLOTANTE (TOAST) AL COPIAR CORREO
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: var(--text-primary);
+      border: 1px solid var(--accent-cyan);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Ajustes responsivos para pantallas muy pequeñas */
+    @media (max-width: 400px) {
+      .card-container {
+        padding: 32px 20px 26px;
+      }
+      .contact-btn {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card-container">
+    <!-- ===================================================================
+         1. ENCABEZADO DE MARCA
+         Personaliza aquí el monograma, el título y el subtítulo descriptivo
+         =================================================================== -->
+    <header class="header">
+      <div class="monogram-badge" aria-hidden="true">
+        <span>|</span>VA<span>|</span>
+      </div>
+
+      <h1 class="brand-title">
+        <span class="math-bar" aria-hidden="true">|</span>
+        <span>Valor Absoluto</span>
+        <span class="math-bar" aria-hidden="true">|</span>
+      </h1>
+
+      <!-- SUBTÍTULO EDITABLE: Describe brevemente tu propuesta de valor o servicios -->
+      <p class="brand-subtitle">
+        Claridad estratégica, análisis riguroso y soluciones digitales a medida. Conectemos directamente.
+      </p>
+    </header>
+
+    <div class="divider" role="separator"></div>
+
+    <!-- ===================================================================
+         2. BOTONES DE CONTACTO PRINCIPALES
+         Actualiza cada atributo href="..." y los textos secundarios (.btn-meta)
+         con tus enlaces y números reales.
+         =================================================================== -->
+    <nav class="links-grid" aria-label="Canales de contacto de Valor Absoluto">
+
+      <!-- BOTÓN 1: WHATSAPP
+           Formato recomendado: https://wa.me/CODIGO_PAIS_NUMERO?text=MENSAJE_URL_ENCODED -->
+      <a href="https://wa.me/5493810000000?text=Hola%20Valor%20Absoluto,%20me%20gustar%C3%ADa%20hacer%20una%20consulta."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="contact-btn primary-action">
+        <div class="btn-left">
+          <span class="icon-wrapper" aria-hidden="true">
+            <!-- Icono SVG WhatsApp -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+            </svg>
+          </span>
+          <div class="btn-text-group">
+            <span class="btn-label">WhatsApp</span>
+            <span class="btn-meta">Respuesta directa y consultas rápidas</span>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+        </svg>
+      </a>
+
+      <!-- BOTÓN 2: CORREO ELECTRÓNICO (MAILTO)
+           Reemplaza contacto@valorabsoluto.com por tu dirección real -->
+      <a href="mailto:contacto@valorabsoluto.com?subject=Consulta%20profesional%20-%20Valor%20Absoluto"
+         class="contact-btn">
+        <div class="btn-left">
+          <span class="icon-wrapper" aria-hidden="true">
+            <!-- Icono SVG Correo -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </span>
+          <div class="btn-text-group">
+            <span class="btn-label">Correo electrónico</span>
+            <span class="btn-meta">contacto@valorabsoluto.com</span>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+
+      <!-- BOTÓN 3: TELÉFONO DIRECTO
+           Reemplaza +5493810000000 por tu teléfono con código internacional -->
+      <a href="tel:+5493810000000"
+         class="contact-btn">
+        <div class="btn-left">
+          <span class="icon-wrapper" aria-hidden="true">
+            <!-- Icono SVG Teléfono -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </span>
+          <div class="btn-text-group">
+            <span class="btn-label">Teléfono</span>
+            <span class="btn-meta">+54 9 381 000-0000</span>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+
+      <!-- BOTÓN 4: LINKEDIN
+           Reemplaza la URL con el perfil o página de empresa de LinkedIn -->
+      <a href="https://www.linkedin.com/company/valor-absoluto"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="contact-btn">
+        <div class="btn-left">
+          <span class="icon-wrapper" aria-hidden="true">
+            <!-- Icono SVG LinkedIn -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect width="4" height="12" x="2" y="9" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </span>
+          <div class="btn-text-group">
+            <span class="btn-label">LinkedIn</span>
+            <span class="btn-meta">Trayectoria y red profesional</span>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+        </svg>
+      </a>
+
+      <!-- BOTÓN 5: INSTAGRAM
+           Reemplaza @valorabsoluto y la URL con tu cuenta oficial -->
+      <a href="https://www.instagram.com/valorabsoluto"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="contact-btn">
+        <div class="btn-left">
+          <span class="icon-wrapper" aria-hidden="true">
+            <!-- Icono SVG Instagram -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </span>
+          <div class="btn-text-group">
+            <span class="btn-label">Instagram</span>
+            <span class="btn-meta">@valorabsoluto</span>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+        </svg>
+      </a>
+
+      <!-- BOTÓN 6: SITIO WEB / PORTAFOLIO
+           Reemplaza con tu dominio principal o enlace a portafolio -->
+      <a href="https://valorabsoluto.com"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="contact-btn">
+        <div class="btn-left">
+          <span class="icon-wrapper" aria-hidden="true">
+            <!-- Icono SVG Globo / Web -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
+          </span>
+          <div class="btn-text-group">
+            <span class="btn-label">Sitio Web / Portafolio</span>
+            <span class="btn-meta">Proyectos, casos de estudio y servicios</span>
+          </div>
+        </div>
+        <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7" /><path d="M7 7h10v10" />
+        </svg>
+      </a>
+
+    </nav>
+
+    <!-- ===================================================================
+         3. ACCIÓN RÁPIDA: COPIAR CORREO AL PORTAPAPELES
+         Asegúrate de actualizar el correo tanto en el texto visible como en
+         el atributo data-email del botón.
+         =================================================================== -->
+    <div class="copy-email-box">
+      <span class="email-display" id="email-text">contacto@valorabsoluto.com</span>
+      <button type="button" class="copy-btn" id="copy-email-btn" data-email="contacto@valorabsoluto.com" aria-label="Copiar dirección de correo electrónico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </svg>
+        <span id="copy-btn-label">Copiar</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================
+         4. PIE DE PÁGINA
+         =================================================================== -->
+    <footer class="footer">
+      <p>&copy; <span id="current-year"></span> | Valor Absoluto |. Todos los derechos reservados.</p>
+    </footer>
+  </main>
+
+  <!-- Aviso visual temporal (Toast) al copiar correo -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span>Correo copiado</span>
+  </div>
+
+  <!-- ===================================================================
+       LÓGICA JAVASCRIPT (COPIADO AL PORTAPAPELES Y AÑO ACTUAL)
+       =================================================================== -->
+  <script>
+    (function () {
+      // Actualiza automáticamente el año en el pie de página
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      const toast = document.getElementById('toast');
+      let toastTimeout;
+
+      function showToast() {
+        toast.classList.add('show');
+        copyBtnLabel.textContent = 'Copiado';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('show');
+          copyBtnLabel.textContent = 'Copiar';
+        }, 2500);
+      }
+
+      function fallbackCopyText(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        textArea.style.top = '0';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showToast();
+        } catch (err) {
+          console.error('No se pudo copiar el correo:', err);
+        }
+        document.body.removeChild(textArea);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const email = this.getAttribute('data-email');
+          if (!email) return;
+
+          // Usa execCommand como respaldo seguro compatible con iframes y navegadores modernos
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email)
+              .then(showToast)
+              .catch(() => fallbackCopyText(email));
+          } else {
+            fallbackCopyText(email);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
